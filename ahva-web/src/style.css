@@ -1,0 +1,232 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO Y PALETA DE COLORES CORPORATIVOS
+   ========================================================================== */
+:root {
+  --color-maroon-gob: #8a0821; /* Rojo vino / burdeos de la barra superior */
+  --color-blue-action: #0056b3; /* Azul del botón principal */
+  --color-blue-hover: #004085; /* Azul oscuro para el hover del botón */
+  --color-bg-light: #f4f5f7; /* Fondo grisáceo claro para la pantalla */
+  --color-icon-bg: #fbeee0; /* Fondo rosa/salmón suave detrás del cohete */
+  --color-accent-gold: #ffb703; /* Dorado de la línea decorativa de fondo */
+}
+
+/* ==========================================================================
+   2. REINICIOS Y CONFIGURACIÓN ESTRUCTURAL DE ALTURA MÁXIMA
+   ========================================================================== */
+html,
+body {
+  height: 100% !important;
+  min-height: 100vh !important;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg-light);
+}
+
+/* Forzamos al contenedor raíz de Vite a comportarse como el armazón total */
+#app {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+}
+
+/* ==========================================================================
+   3. ESTILOS DE ELEMENTOS PERSONALIZADOS (FIGMA)
+   ========================================================================== */
+
+/* Barra de cabecera superior basada en Figma */
+.bg-maroon {
+  background-color: var(--color-maroon-gob) !important;
+  width: 100%;
+  height: 72px !important;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center;
+
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  box-sizing: border-box;
+}
+
+/* Fuerza el color blanco puro y la tipografía geométrica alternativa en el botón de ayuda */
+.btn-ayuda-top {
+  font-family: "Urbanist", "Poppins", system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  user-select: none;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Contenedor del fondo con la ilustración SVG */
+.bkg-peru {
+  background-color: #f2f2f2;
+  background-image: url("./assets/fondo-peru.svg");
+  background-position: bottom left;
+  background-repeat: no-repeat;
+  background-size: contain;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Contenedor del ícono circular de bienvenida */
+.bg-icon-wrapper {
+  background-color: var(--color-icon-bg);
+  width: 90px;
+  height: 90px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ícono del cohete */
+.bg-icon-wrapper i {
+  color: #dd5e5e !important;
+}
+
+/* ==========================================================================
+   4. SOBREESCRITURAS DE COMPONENTES DE BOOTSTRAP
+   ========================================================================== */
+.btn-primary {
+  background-color: var(--color-blue-action) !important;
+  border-color: var(--color-blue-action) !important;
+  transition:
+    background-color 0.2s ease-in-out,
+    transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-blue-hover) !important;
+  border-color: var(--color-blue-hover) !important;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.z-1 {
+  z-index: 1;
+}
+
+@media (max-width: 576px) {
+  .bkg-peru::after {
+    display: none;
+  }
+  .card {
+    margin: 15px;
+    padding: 2rem !important;
+  }
+}
+
+.animate-fade {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   5. ESTILOS ESPECÍFICOS DEL FORMULARIO DE LOGIN
+   ========================================================================== */
+
+/* Contenedor del switch DNI / CE */
+.login-toggle-group {
+  background-color: #ffffff;
+  border-color: #ced4da !important;
+}
+
+/* Estado activo del switch (Gris oscuro/azul acero según captura) */
+.active-toggle {
+  background-color: #6c757d !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  border: none;
+}
+
+.backend-toggle {
+  border: none;
+  background: transparent;
+}
+
+/* Quitar el borde azul por defecto de Bootstrap al hacer clic en los inputs */
+.input-group .form-control:focus {
+  box-shadow: none;
+  border-color: #ced4da;
+}
+
+/* Botón de ingreso con el color azul suavizado del estado inicial en la imagen */
+.btn-login-submit {
+  background-color: #92b8de !important; /* Azul pastel/suave de la captura */
+  border: none !important;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+/* Efecto opcional si deseas que se intensifique al pasar el mouse si el form es válido */
+.btn-login-submit:hover {
+  background-color: #79a3cd !important;
+}
+
+/* Enlaces del login con hover sutil */
+.login-link:hover {
+  text-decoration: underline !important;
+}
+
+/* Bordes rojos para indicar error en los contenedores de Bootstrap */
+.input-group-error {
+  border: 1px solid #dc3545 !important;
+  border-radius: 6px !important;
+}
+
+/* Modifica los sub-bordes internos cuando hay error */
+.input-group-error .form-control,
+.input-group-error .input-group-text {
+  border-color: transparent !important;
+}
+
+/* Formato micro para el texto de error de Figma */
+.style-error-msg {
+  font-size: 0.72rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+/* Texto micro para etiquetas de rol de usuario */
+.micro-text {
+  font-size: 0.75rem;
+}
+
+/* Estado del botón activo en el menú lateral de Figma (Caja rosa suave con icono rojo) */
+.btn-sidebar-active {
+  background-color: #fbeee0 !important;
+  color: #dd5e5e !important;
+  border-radius: 8px !important;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Forzar que los inputs readonly de lectura tengan un padding limpio */
+.form-control[readonly] {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  color: #212529;
+}

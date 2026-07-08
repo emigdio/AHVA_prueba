@@ -1,0 +1,34 @@
+# General
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.log
+
+# .NET
+**/bin/
+**/obj/
+**/out/
+*.user
+*.suo
+*.userosscache
+*.dbmdl
+*.jfm
+
+# Entity Framework / local DB
+*.mdf
+*.ldf
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+.env
+.env.*
+
+# OS files
+Thumbs.db
